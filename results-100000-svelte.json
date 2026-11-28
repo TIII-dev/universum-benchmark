@@ -1,0 +1,25 @@
+{
+  "browser": "158.0.8127.38",
+  "rows": 100000,
+  "warmups": 0,
+  "runs": 1,
+  "heapLimitMB": 512,
+  "results": [
+    {
+      "framework": "svelte",
+      "samples": {
+        "create": [
+          4241.5
+        ],
+        "update": [
+          527.9000000059605
+        ],
+        "clear": [
+          279.10000002384186
+        ]
+      },
+      "javascriptBytes": 43172,
+      "gzipBytes": 16966
+    }
+  ]
+}

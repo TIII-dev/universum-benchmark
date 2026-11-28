@@ -1,0 +1,25 @@
+{
+  "browser": "158.0.8127.38",
+  "rows": 100000,
+  "warmups": 0,
+  "runs": 1,
+  "heapLimitMB": 512,
+  "results": [
+    {
+      "framework": "angular",
+      "samples": {
+        "create": [
+          3803.9000000059605
+        ],
+        "update": [
+          607.8000000119209
+        ],
+        "clear": [
+          412.60000002384186
+        ]
+      },
+      "javascriptBytes": 105197,
+      "gzipBytes": 34923
+    }
+  ]
+}

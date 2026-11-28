@@ -1,0 +1,25 @@
+{
+  "browser": "158.0.8127.38",
+  "rows": 100000,
+  "warmups": 0,
+  "runs": 1,
+  "heapLimitMB": 512,
+  "results": [
+    {
+      "framework": "solid",
+      "samples": {
+        "create": [
+          4714.800000011921
+        ],
+        "update": [
+          598.8000000119209
+        ],
+        "clear": [
+          272.7999999821186
+        ]
+      },
+      "javascriptBytes": 17640,
+      "gzipBytes": 6940
+    }
+  ]
+}

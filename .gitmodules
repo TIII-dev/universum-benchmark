@@ -1,0 +1,3 @@
+[submodule "vendor/universum-js"]
+	path = vendor/universum-js
+	url = https://github.com/TIII-dev/universum-js.git

@@ -1,0 +1,25 @@
+{
+  "browser": "158.0.8127.38",
+  "rows": 100000,
+  "warmups": 0,
+  "runs": 1,
+  "heapLimitMB": 512,
+  "results": [
+    {
+      "framework": "vue",
+      "samples": {
+        "create": [
+          4019.2999999821186
+        ],
+        "update": [
+          807.5
+        ],
+        "clear": [
+          361.5
+        ]
+      },
+      "javascriptBytes": 65352,
+      "gzipBytes": 25710
+    }
+  ]
+}
