@@ -1,5 +1,16 @@
 # Local baseline
 
+## Server table optimization
+
+The current framework revision `23d2616` renders table rows without creating temporary server components for each cell. In an interleaved local comparison of compiled Universum bundles, the old and new HTML matched byte for byte, including hydration markers and escaped content. After five warmups, medians of fifteen samples including UTF-8 encoding were:
+
+| Rows | Before (`4881799`) | After (`23d2616`) |
+|---:|---:|---:|
+| 1,000 | 16.67 ms | 1.02 ms |
+| 10,000 | 167.55 ms | 8.73 ms |
+
+The paired run alternated order within one Bun 1.4.4 process on the same Windows Intel i5-12450H workstation; raw observations are in `results-ssr-paired.jsonl`. It measures this table workload, not all SSR use cases. The separately run six-framework measurements in `results-ssr-1000-optimized.json` and `results-ssr-10000-optimized.json` are subject to fixed-order and run-to-run variability. Angular includes a full document and application bootstrap; output markup differs across frameworks.
+
 ## Server rendering and keyed reversal
 
 One local run on Windows with Bun 1.4.4 and an Intel i5-12450H, using the pinned Universum revision `4881799`. The server figures below are medians in milliseconds for ten samples after three warmups, including UTF-8 encoding; see `results-ssr-1000.json` and `results-ssr-10000.json` for samples and output sizes. These measurements use production-compiled implementations in one process, with fixed framework order. Angular includes per-render application bootstrap and a complete HTML document; other frameworks render fragments. The generated markup and hydration support differ, so these are workload observations, not an overall ranking.

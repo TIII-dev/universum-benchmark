@@ -13,7 +13,7 @@ const frameworks = [...(hasUniversum ? ['universum'] : []), 'react', 'angular', 
 if (selected && !frameworks.includes(selected)) throw new Error(`Choose one of: ${frameworks.join(', ')}.`);
 const warmups = count >= 100000 ? 0 : 3;
 const runs = count >= 100000 ? 1 : 10;
-const server = Bun.serve({ hostname: '127.0.0.1', port: 3177, async fetch(request): Promise<Response> {
+const server = Bun.serve({ hostname: '127.0.0.1', port: 0, async fetch(request): Promise<Response> {
   const path = new URL(request.url).pathname;
   const file = Bun.file(resolve('dist', `.${path.endsWith('/') ? `${path}index.html` : path}`));
   return await file.exists() ? new Response(file) : new Response('Not found', { status: 404 });
