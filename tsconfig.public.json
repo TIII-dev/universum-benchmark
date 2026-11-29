@@ -1,0 +1,4 @@
+{
+  "extends": "./tsconfig.json",
+  "exclude": ["dist", "dist-ssr", "node_modules", "vendor", "universum", "benchmark/ssr/universum.ts"]
+}

@@ -1,5 +1,20 @@
 # Local baseline
 
+## Server rendering and keyed reversal
+
+One local run on Windows with Bun 1.4.4 and an Intel i5-12450H, using the pinned Universum revision `4881799`. The server figures below are medians in milliseconds for ten samples after three warmups, including UTF-8 encoding; see `results-ssr-1000.json` and `results-ssr-10000.json` for samples and output sizes. These measurements use production-compiled implementations in one process, with fixed framework order. Angular includes per-render application bootstrap and a complete HTML document; other frameworks render fragments. The generated markup and hydration support differ, so these are workload observations, not an overall ranking.
+
+| Framework | SSR 1,000 | SSR 10,000 |
+|---|---:|---:|
+| Universum | 11.43 | 147.06 |
+| React | 0.92 | 9.75 |
+| Angular | 9.03 | 57.83 |
+| Vue | 0.19 | 1.24 |
+| Svelte | 0.22 | 1.86 |
+| Solid | 0.33 | 3.13 |
+
+The browser suite now includes a full keyed reversal after each update and checks node identity during preflight. `results-1000-reverse.json` contains one headless Chrome 158 run with ten samples after three warmups. Its two animation-frame waits and fixed framework order limit interpretation. Solid's initial create now assigns the array directly; updates and reversal reconcile IDs. This run and the SSR results use revised implementations and are not directly comparable to the earlier measurements below.
+
 **Method correction:** Results below were recorded before the harness moved DOM verification outside the timed interval. They include the cost of `querySelectorAll` after rendering and must not be compared directly with newer runs. They are retained as historical data, not as current framework rankings.
 
 ## Corrected timing, 10,000 rows
